@@ -1,0 +1,13 @@
+theme = gruvbox-material-hard-dark
+font-family = Meslo LGS Nerd Font
+font-size = 16
+background-opacity = 1
+background-blur-radius = 20
+window-padding-x = 20
+window-padding-y = 0 
+gtk-titlebar = false
+macos-titlebar-proxy-icon = hidden
+title = " "
+# window-decoration = false
+macos-window-buttons = hidden
+shell-integration-features = no-title
