@@ -1,5 +1,9 @@
 vim.g.mapleader = " "
 vim.o.winborder = "rounded"
+-- vim.opt.showtabline = 2
+-- vim.opt.tabstop = 2
+
+vim.g.python3_host_prog = "/opt/homebrew/bin/python3" -- replace with your actual path
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
@@ -14,6 +18,7 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 require("lazy").setup("l.plugins")
+require("l.keymaps")
 
 vim.o.background = "dark" -- or "light" for light mode
 
@@ -29,7 +34,6 @@ vim.opt.tabstop = 2
 vim.opt.buftype = ""
 
 -- nvim-tree binds
-vim.api.nvim_set_keymap("n", "<leader>e", ":NvimTreeToggle<CR>", { noremap = true, silent = true })
 -- nvim-ale config
 vim.cmd([[
   let g:ale_linters = {
@@ -42,14 +46,3 @@ vim.cmd([[
       \ }
   let g:ale_fix_on_save = 1
 ]])
-
--- telescope binds
-local builtin = require("telescope.builtin")
-vim.keymap.set("n", "<C-f>", builtin.find_files, {})
-vim.keymap.set("n", "<leader>fg", builtin.live_grep, {})
-vim.keymap.set("n", "<leader>fb", builtin.buffers, {})
-vim.keymap.set("n", "<leader>fh", builtin.help_tags, {})
-vim.keymap.set("n", "<C-s>", "<cmd>write<cr>", { desc = "Save file" })
-vim.keymap.set("i", "<C-s>", "<esc><cmd>write<cr>a", { desc = "Save file" })
-vim.keymap.set("n", "<C-q>", ":q<CR>", {})
-vim.keymap.set({ "n", "i" }, "<C-k>", vim.lsp.buf.hover, {})

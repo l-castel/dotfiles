@@ -1,21 +1,9 @@
 return {
-	-- 1. LSP Zero Core
-	{
-		"VonHeikemen/lsp-zero.nvim",
-		branch = "v3.x",
-		lazy = true,
-		config = false,
-		init = function()
-			vim.g.lsp_zero_extend_cmp = 0
-			vim.g.lsp_zero_extend_lspconfig = 0
-		end,
-	},
-
-	-- 2. Mason
+	-- 1. Mason
 	{
 		"williamboman/mason.nvim",
 		lazy = false,
-		opts = { auto_install = true },
+		opts = {},
 		config = function(_, opts)
 			require("mason").setup(opts)
 			vim.opt.path:append({ "**" })
@@ -24,7 +12,7 @@ return {
 		end,
 	},
 
-	-- 3. Autocompletion (The Border Fix is here)
+	-- 2. Autocompletion
 	{
 		"hrsh7th/nvim-cmp",
 		event = "InsertEnter",
@@ -35,13 +23,9 @@ return {
 			{ "hrsh7th/cmp-nvim-lsp" },
 		},
 		config = function()
-			local lsp_zero = require("lsp-zero")
 			local cmp = require("cmp")
-
-			lsp_zero.extend_cmp()
 			require("luasnip.loaders.from_vscode").lazy_load()
 
-			-- This is the global fix for the square background "bleeding"
 			vim.api.nvim_set_hl(0, "NormalFloat", { link = "Normal" })
 			vim.api.nvim_set_hl(0, "FloatBorder", { bg = "none" })
 
@@ -49,9 +33,8 @@ return {
 				window = {
 					completion = {
 						border = "rounded",
-						-- 'Normal:Normal' is the key here to stop the square corners
 						winhighlight = "Normal:Normal,FloatBorder:FloatBorder,CursorLine:PmenuSel,Search:None",
-						col_offset = -3, -- Adjusts the menu slightly for better alignment
+						col_offset = -3,
 						side_padding = 0,
 						scrollbar = false,
 					},
@@ -61,7 +44,6 @@ return {
 						scrollbar = false,
 					},
 				},
-				formatting = lsp_zero.cmp_format({ details = true }),
 				sources = {
 					{ name = "nvim_lsp" },
 					{ name = "luasnip" },
@@ -83,45 +65,64 @@ return {
 		end,
 	},
 
-	-- 4. LSP Configuration
+	-- 3. LSP Configuration
 	{
 		"neovim/nvim-lspconfig",
 		cmd = { "LspInfo", "LspInstall", "LspStart" },
 		event = { "BufReadPre", "BufNewFile" },
 		dependencies = {
 			{ "williamboman/mason-lspconfig.nvim" },
+			{ "hrsh7th/cmp-nvim-lsp" },
 		},
 		config = function()
-			local lsp_zero = require("lsp-zero")
-			lsp_zero.extend_lspconfig()
+			local lspconfig = require("lspconfig")
+			local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
 			vim.diagnostic.config({
 				float = { border = "rounded" },
 			})
 
-			lsp_zero.on_attach(function(client, bufnr)
-				lsp_zero.default_keymaps({ buffer = bufnr })
-				local opts = { buffer = bufnr }
-
-				vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, { border = "rounded" })
-				vim.lsp.handlers["textDocument/signatureHelp"] =
-					vim.lsp.with(vim.lsp.handlers.signature_help, { border = "rounded" })
-
-				vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
-				vim.keymap.set("n", "gv", function()
-					vim.cmd("vsplit")
-					vim.lsp.buf.definition()
-				end, opts)
-			end)
+			vim.api.nvim_create_autocmd("LspAttach", {
+				callback = function(event)
+					local opts = { buffer = event.buf }
+					vim.keymap.set("n", "C-k", function()
+						vim.lsp.buf.hover({ border = "rounded" })
+					end, opts)
+					vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
+					vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
+					vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
+					vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
+					vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
+					vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
+					vim.keymap.set("n", "gv", function()
+						vim.cmd("vsplit")
+						vim.lsp.buf.definition()
+					end, opts)
+					vim.keymap.set({ "n", "i" }, "<C-k>", function()
+						vim.lsp.buf.signature_help({ border = "rounded" })
+					end, opts)
+				end,
+			})
 
 			require("mason-lspconfig").setup({
 				ensure_installed = { "ts_ls", "lua_ls" },
 				handlers = {
 					function(server_name)
-						require("lspconfig")[server_name].setup({})
+						lspconfig[server_name].setup({ capabilities = capabilities })
 					end,
 					lua_ls = function()
-						require("lspconfig").lua_ls.setup(lsp_zero.nvim_lua_ls())
+						lspconfig.lua_ls.setup({
+							capabilities = capabilities,
+							settings = {
+								Lua = {
+									runtime = { version = "LuaJIT" },
+									workspace = {
+										checkThirdParty = false,
+										library = { vim.env.VIMRUNTIME },
+									},
+								},
+							},
+						})
 					end,
 				},
 			})
