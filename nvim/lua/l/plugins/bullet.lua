@@ -1,6 +1,5 @@
 return {
   'dkarter/bullets.vim',
-  lazy = false, -- Load early to handle list wrapping
   ft = { 'markdown', 'text' },
   init = function()
     -- bullets.vim uses its own mapping by default (<C-q>)

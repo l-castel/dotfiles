@@ -2,23 +2,33 @@ return {
 	{
 		"nvim-treesitter/nvim-treesitter",
 		build = ":TSUpdate",
-		lazy = "false",
+		lazy = false,
 		config = function()
-			local configs = require("nvim-treesitter")
+			local configs = require("nvim-treesitter.configs")
 
 			configs.setup({
 				ensure_installed = {
 					"c",
+					"cpp",
+					"css",
+					"go",
+					"gomod",
+					"gosum",
+					"html",
+					"javascript",
+					"json",
 					"lua",
+					"markdown",
+					"markdown_inline",
+					"python",
+					"rust",
+					"typescript",
+					"tsx",
 					"vim",
 					"vimdoc",
-					"rust",
-					"go",
-					"cpp",
-					"javascript",
-					"html",
-					"markdown",
+					"yaml",
 				},
+				auto_install = true,
 				sync_install = false,
 				highlight = { enable = true },
 				indent = { enable = true },
