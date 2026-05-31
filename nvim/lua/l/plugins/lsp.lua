@@ -1,21 +1,19 @@
 return {
-	-- Mason: install & manage LSP servers
 	{
 		"williamboman/mason.nvim",
 		lazy = false,
 		opts = {},
 	},
-
-	-- Native LSP configuration (Neovim 0.12+ — no nvim-lspconfig needed)
 	{
-		"native-lsp",
-		dir = vim.fn.stdpath("config"),
-		event = { "BufReadPre", "BufNewFile" },
+		"williamboman/mason-lspconfig.nvim",
+		lazy = false,
 		dependencies = {
 			"williamboman/mason.nvim",
+			"neovim/nvim-lspconfig",
 			"hrsh7th/cmp-nvim-lsp",
 		},
-		config = function()
+		opts = {},
+		config = function(_, opts)
 			local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
 			vim.diagnostic.config({
@@ -23,12 +21,10 @@ return {
 				float = { border = "rounded" },
 			})
 
-			-- Shared capabilities for all servers
 			vim.lsp.config("*", {
 				capabilities = capabilities,
 			})
 
-			-- Per-server overrides
 			vim.lsp.config("lua_ls", {
 				settings = {
 					Lua = {
@@ -41,23 +37,23 @@ return {
 				},
 			})
 
-			vim.lsp.enable({ "ts_ls", "lua_ls" })
+			require("mason-lspconfig").setup(opts)
 
-			-- Custom keymaps (only what's NOT built-in)
-			-- Built-in since 0.11: K (hover), gd, gD, grn (rename), gra (code action),
-			-- grr (references), gri (implementation), [d/]d (diagnostics)
+			local group = vim.api.nvim_create_augroup("l-lsp-attach", { clear = true })
 			vim.api.nvim_create_autocmd("LspAttach", {
+				group = group,
 				callback = function(event)
-					local opts = { buffer = event.buf }
-					-- Signature help on <C-s> (native default, no conflict now)
-					vim.keymap.set("n", "<C-s>", function()
+					local map_opts = { buffer = event.buf }
+					vim.keymap.set("i", "<C-k>", function()
 						vim.lsp.buf.signature_help()
-					end, opts)
-					-- Go to definition in vsplit
+					end, map_opts)
+					vim.keymap.set("n", "<leader>ls", function()
+						vim.lsp.buf.signature_help()
+					end, map_opts)
 					vim.keymap.set("n", "gv", function()
 						vim.cmd("vsplit")
 						vim.lsp.buf.definition()
-					end, opts)
+					end, map_opts)
 				end,
 			})
 		end,

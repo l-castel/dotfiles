@@ -1,0 +1,12 @@
+# Kindle Watcher Config
+# 1. Replace CHANGEME with your Proton Mail BRIDGE password (NOT your Proton login password).
+#    You can find it in the Proton Bridge app under Mailbox details → Password.
+# 2. If your Bridge password contains $ or backticks, wrap it in single quotes instead of double quotes.
+
+WATCH_DIR="/Users/lcastel/Documents/books"
+KINDLE_EMAIL="lcastel@kindle.com"
+SMTP_USER="lolacast@proton.me"
+SMTP_PASS="CHANGEME"
+SMTP_SERVER="127.0.0.1"
+SMTP_PORT="1025"
+SMTP_TLS="yes"

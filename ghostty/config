@@ -1,10 +1,10 @@
-theme = Vague
+theme = Kanso Ink
 font-family = Meslo LGS Nerd Font
 font-size = 18
-background-opacity = 0.95
+background-opacity = 1
 background-blur-radius = 85
 window-padding-x = 20
-window-padding-y = 0, 20 
+window-padding-y = 0, 10 
 gtk-titlebar = false
 macos-titlebar-proxy-icon = hidden
 title = " "

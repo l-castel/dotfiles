@@ -1,25 +1,2 @@
-[opener]
-edit = [
-    { run = 'nvim "$@"', block = true, desc = "Neovim" }
-]
-[mgr]
-show_hidden = true
-
-[open]
-prepend_rules = [
-    # Match by MIME type (covers most C, Python, JS, etc.)
-    { mime = "text/*", use = "edit" },
-    
-    # Optional: Match specific extensions if MIME isn't enough
-    { name = "*.{go,rs,py,js,ts,c,cpp,h,lua}", use = "edit" },
-    
-    # Everything else falls through to default handlers
-]
-
 [manager]
-shell_bookmarks = [
-    { on = "h", run = "cd ~" },
-    { on = "c", run = "cd ~/Documents/cs" },
-    { on = "t", run = "cd ~/Documents/tfg" },
-    { on = "p", run = "cd ~/workspace" },
-]
+linemode = "size"

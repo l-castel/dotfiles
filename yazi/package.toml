@@ -1,29 +1,22 @@
 [[plugin.deps]]
-use = "yazi-rs/plugins:full-border"
-rev = "9a52857"
-hash = "3996fc74044bc44144b323686f887e1"
+use = "uhs-robert/recycle-bin"
+rev = "fa68711"
+hash = "8714306b5cac6359edbacbf545fbd691"
 
-[[flavor.deps]]
-use = "yazi-rs/flavors:catppuccin-mocha"
-rev = "f9ae9f2"
-hash = "5dda92e60fca4f206874ee187b3dfb67"
+[[plugin.deps]]
+use = "Gallardo994/clippy"
+rev = "8ce5541"
+hash = "977c6f4ffceada33ced20d941f1defab"
 
-[[flavor.deps]]
-use = "yazi-rs/flavors:catppuccin-macchiato"
-rev = "f9ae9f2"
-hash = "1f64f201ea18dcb1e48628deb99596ab"
+[[plugin.deps]]
+use = "yazi-rs/plugins:mount"
+rev = "1962818"
+hash = "91937a4a9b779eabc6983e258befdfe9"
 
-[[flavor.deps]]
-use = "dangooddd/kanagawa"
-rev = "a0b1d9d"
-hash = "abfb0b2371259b2c8adfc7b617c3d7e5"
+[[plugin.deps]]
+use = "imsi32/yatline"
+rev = "c5d4b48"
+hash = "e6e98d12b1648d1894c2b560d85eeaa7"
 
-[[flavor.deps]]
-use = "muratoffalex/kanagawa-lotus"
-rev = "4275a1a"
-hash = "e3c47ba547279aff64b6e46eefcf4479"
-
-[[flavor.deps]]
-use = "bennyyip/gruvbox-dark"
-rev = "619fdc5"
-hash = "d4c7003ec6dc4efd5d3a050d5c2f2575"
+[flavor]
+deps = []

@@ -9,4 +9,16 @@ emacs/
 doom/
 .env
 jgit/
+cagent/
+.luarc.json
+package.json
+package-lock.json
+**/.DS_Store
+**/.claude/
+*.local
+*.swp
+*.swo
+__pycache__/
+*.pyc
+*.pyo
 

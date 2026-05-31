@@ -4,17 +4,15 @@
 # You can use it to add commands that run after login to macOS user session.
 # 'start-at-login' needs to be 'true' for 'after-login-command' to work
 # Available commands: https://nikitabobko.github.io/AeroSpace/commands
-after-startup-command = [
- # 'exec-and-forget sketchybar',
- # 'exec-and-forget borders active_color=0xffadaaaa inactive_color=0xff494d64 width=3.0 style=uniform'
-  # 'exec-and-forget borders style=round width=8.0 hidpi=off active_color=0xffcba6f7 inactive_color=0x80cba6f7'
- ]
 
 # Notify Sketchybar about workspace change
-exec-on-workspace-change = ['/bin/bash', '-c',
-    # 'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE'
+after-startup-command = [
+  'exec-and-forget borders active_color=0xffe2d9c5 inactive_color=0x30c4bfb5 width=2.5 style=round hidpi=off'
 ]
 
+exec-on-workspace-change = []
+
+# Notify Sketchybar about workspace change
 after-login-command = []
 
 # You can use it to add commands that run after AeroSpace startup.
@@ -51,7 +49,7 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 # You can effectively turn off macOS "Hide application" (cmd-h) feature by toggling this flag
 # Useful if you don't use this macOS feature, but accidentally hit cmd-h or cmd-alt-h key
 # Also see: https://nikitabobko.github.io/AeroSpace/goodies#disable-hide-app
-automatically-unhide-macos-hidden-apps = false
+automatically-unhide-macos-hidden-apps = true
 
 
 #ADDED STUFF
@@ -75,12 +73,12 @@ preset = 'qwerty'
 #                 Monitor pattern is the same as for 'workspace-to-monitor-force-assignment'.
 #                 See: https://nikitabobko.github.io/AeroSpace/guide#assign-workspaces-to-monitors
 [gaps]
-inner.horizontal = 10 
-inner.vertical =10
-outer.left = 15
-outer.bottom = 15
-outer.top = [{ monitor."LG Monitor" = 15 }, 15] # 14
-outer.right = 15
+inner.horizontal = 5
+inner.vertical =5
+outer.left = 10
+outer.bottom = 10
+outer.top = [{ monitor."LG Monitor" = 10 }, 10] # 14
+outer.right = 10
 
 # 'main' binding mode declaration
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
@@ -103,14 +101,7 @@ outer.right = 15
 
 # All possible commands: https://nikitabobko.github.io/AeroSpace/commands
 
-# See: https://nikitabobko.github.io/AeroSpace/commands#exec-and-forget
-# You can uncomment the following lines to open up terminal with alt + enter shortcut (like in i3)
-# alt-enter = '''exec-and-forget osascript -e '
-# tell application "Terminal"
-#     do script
-#     activate
-# end tell'
-# '''
+alt-enter = 'exec-and-forget open -n /Applications/Ghostty.app'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#layout
 alt-comma = 'layout tiles horizontal vertical'
@@ -198,12 +189,12 @@ run = 'move-node-to-workspace 3'
 if.app-id = "com.tinyspeck.slackmacgap"
 run = 'move-node-to-workspace 6'
 
-[[on-window-detected]]
-if.app-id = "com.anthropic.claudefordesktop"
-run = 'move-node-to-workspace 3'
 
 [[on-window-detected]]
 if.app-id = "info.sioyek.sioyek"
-run = "move-node-to-workspace 4"
+run = "move-node-to-workspace 3"
 
 
+[[on-window-detected]]
+if.app-name-regex-substring = 'ghostty-yazi'
+run = 'layout floating'
