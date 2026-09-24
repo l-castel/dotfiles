@@ -1,0 +1,5 @@
+# Mole clean whitelist — paths listed here are never deleted by `mo clean`
+# One path per line. Supports ~ and absolute paths. Children are also protected.
+
+# Spotify cache — spicetify patches live here; cleaning breaks the theme
+~/Library/Caches/com.spotify.client

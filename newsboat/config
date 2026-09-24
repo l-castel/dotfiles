@@ -1,5 +1,0 @@
-browser "open %u"
-macro v set browser "mpv --ytdl %u" ; open-in-browser ; set browser "open %u"
-refresh-on-startup yes
-auto-reload yes
-reload-time 60

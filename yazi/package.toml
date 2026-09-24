@@ -18,5 +18,7 @@ use = "imsi32/yatline"
 rev = "c5d4b48"
 hash = "e6e98d12b1648d1894c2b560d85eeaa7"
 
-[flavor]
-deps = []
+[[flavor.deps]]
+use = "dangooddd/kanagawa"
+rev = "04985d1"
+hash = "c69a63981e254a3a06a11c2bf0e6af1d"

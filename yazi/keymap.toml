@@ -16,6 +16,8 @@ on = [ "R", "b" ]
 run = "plugin recycle-bin"
 desc = "Open Recycle Bin menu"
 
-[opener]
-edit = [{run = 'nvim "$@"', block = true}]
-reveal = [{run = 'open -R "$@"'}]  # fallback to Finder only when needed
+# Open with opener (mirrors Enter behavior for files)
+[[mgr.prepend_keymap]]
+on  = ["."]
+run = "open"
+desc = "Open file with default opener"

@@ -1,0 +1,181 @@
+# Mole Cleanup Preview - 2026-09-14 16:05:56
+#
+# How to protect files:
+# 1. Copy any path below to ~/.config/mole/whitelist
+# 2. Run: mo clean --whitelist
+#
+# Example:
+#   /Users/*/Library/Caches/com.example.app
+#
+
+
+=== User essentials ===
+/Users/lcastel/Library/Caches/JNA  # 0B
+/Users/lcastel/Library/Caches/Zed  # 0B
+/Users/lcastel/Library/Caches/Anki  # 0B
+/Users/lcastel/Library/Caches/Mozilla  # 0B
+/Users/lcastel/Library/Caches/PassKit  # 5.2MB
+/Users/lcastel/Library/Caches/copilot  # 4KB
+/Users/lcastel/Library/Caches/Homebrew  # 38.4MB
+/Users/lcastel/Library/Caches/TrickPlay  # 0B
+/Users/lcastel/Library/Caches/tvapp_bag  # 1KB
+/Users/lcastel/Library/Caches/ARFileCache  # 0B
+/Users/lcastel/Library/Caches/GeoServices  # 52.7MB
+/Users/lcastel/Library/Caches/LSMImageCache  # 0B
+/Users/lcastel/Library/Caches/features_config  # 1KB
+/Users/lcastel/Library/Caches/SharedImageCache  # 7.9MB
+/Users/lcastel/Library/Caches/menkaure.enabled  # 0B
+/Users/lcastel/Library/Logs/Zed  # 12KB
+/Users/lcastel/Library/Logs/Baseband  # 0B
+/Users/lcastel/Library/Logs/CrashReporter  # 12KB
+/Users/lcastel/Library/Logs/SiriTTSService  # 0B
+/Users/lcastel/Library/Logs/DiagnosticReports  # 0B
+/Users/lcastel/Library/Logs/PhotosSearch.aapbz  # 15KB
+/Users/lcastel/Library/Logs/PrivacyPreservingMeasurement  # 0B
+
+=== App caches ===
+/Users/lcastel/Library/Suggestions/Metrics  # 0B
+/Users/lcastel/Library/Suggestions/journals  # 0B
+/Users/lcastel/Library/Suggestions/Harvesting  # 1.2MB
+/Users/lcastel/Library/Suggestions/email-to-name.kvcache  # 1KB
+/Users/lcastel/Library/Suggestions/phone-to-name.kvcache  # 1KB
+/Users/lcastel/Library/Suggestions/privacyAwareLogging.ser  # 1KB
+/Users/lcastel/Library/Suggestions/chatLengthEstimator.cmsketch  # 16KB
+/Users/lcastel/Library/Suggestions/suggestions-device-day-group  # 1KB
+/Users/lcastel/Library/Suggestions/significant-pseudo-contacts.bf.bf2-head  # 50KB
+/Users/lcastel/Library/Suggestions/significant-pseudo-contacts.bf.bf2-tail  # 50KB
+/Users/lcastel/Library/Containers/com.apple.mediaanalysisd/Data/tmp/Pissarro  # 7.5MB
+/Users/lcastel/Library/Containers/com.apple.mediaanalysisd/Data/tmp/MediaCache  # 4KB
+/Users/lcastel/Library/Containers/com.apple.mediaanalysisd/Data/tmp/TemporaryItems  # 0B
+/Users/lcastel/Library/Containers/com.apple.mediaanalysisd/Data/tmp/com.apple.mediaanalysis  # 0B
+/Users/lcastel/Library/Containers/com.apple.geod/Data/tmp/TemporaryItems  # 0B
+/Users/lcastel/Library/Containers/com.apple.geod/Data/tmp/018ABFAF-5CB2-498E-9F51-517692311297  # 318KB
+/Users/lcastel/Library/Containers/com.apple.geod/Data/tmp/0F828C44-EE83-410C-A2C6-F8E435A0A39C  # 0B
+/Users/lcastel/Library/Containers/com.apple.geod/Data/tmp/1CFA42D9-AF89-4FD1-B8D4-274BEB3E0294  # 0B
+/Users/lcastel/Library/Containers/com.apple.geod/Data/tmp/22D04A33-9A78-4675-8EEA-ECC066AA2D13  # 318KB
+/Users/lcastel/Library/Containers/com.apple.geod/Data/tmp/81A53621-3937-4DC8-93A9-40EB76C29F57  # 0B
+/Users/lcastel/Library/Containers/com.apple.geod/Data/tmp/CC875F51-45A8-420C-B408-1DC323DB9EAD  # 0B
+/Users/lcastel/Library/Caches/com.apple.helpd/Generated  # 13.4MB
+/Users/lcastel/Library/Caches/com.apple.helpd/HSTS.plist  # 1KB
+/Users/lcastel/Library/Caches/com.apple.helpd/fsCachedData  # 14.5MB
+/Users/lcastel/Library/Caches/com.apple.helpd/HelpCache.plist  # 32KB
+/Users/lcastel/Library/Caches/com.apple.helpd/CSHelpIndex.plist  # 25KB
+/Users/lcastel/Library/Caches/GeoServices/Resources  # 51.9MB
+/Users/lcastel/Library/Caches/GeoServices/SearchAttribution  # 111KB
+/Users/lcastel/Library/Caches/GeoServices/ActiveTileGroup.pbd  # 292KB
+/Users/lcastel/Library/Caches/GeoServices/ResourceManifest.pbd  # 318KB
+/Users/lcastel/Library/Caches/GeoServices/SearchAttribution.pbd  # 70KB
+/Users/lcastel/Library/Caches/GeoServices/DirectReadConfigStore.plist  # 1KB
+/Users/lcastel/Library/Caches/com.apple.AppleMediaServices/Metrics  # 2.2MB
+/Users/lcastel/Library/Caches/com.apple.AppleMediaServices/Storage  # 45KB
+/Users/lcastel/Library/Caches/com.apple.AppleMediaServices/DynamicUI  # 377KB
+/Users/lcastel/Library/Caches/com.apple.AppleMediaServices/Engagement  # 815KB
+/Users/lcastel/Library/Caches/com.apple.AppleMediaServices/sap-setup-cert.txt  # 3KB
+/Users/lcastel/Library/Caches/com.apple.parsecd/bag.plist  # 52KB
+/Users/lcastel/Library/Caches/com.apple.parsecd/CustomFeedback  # 0B
+/Users/lcastel/Library/Caches/com.apple.parsecd/silhouette_config  # 1KB
+/Users/lcastel/Library/Caches/com.apple.parsecd/correction_dict_url  # 3.9MB
+/Users/lcastel/Library/Caches/com.apple.parsecd/spotlight_stopword.map  # 150KB
+/Users/lcastel/Library/Caches/com.apple.parsecd/dictionary_resources_url  # 2KB
+/Users/lcastel/Library/Caches/com.apple.parsecd/silhouette_topic_mapping  # 1.0MB
+/Users/lcastel/Library/Caches/com.apple.parsecd/spotlight_model_resources  # 4.0MB
+/Users/lcastel/Library/Caches/com.apple.parsecd/autofill_tld_whitelist_url  # 4.3MB
+/Users/lcastel/Library/Caches/com.apple.parsecd/crowdsourcing_blacklist_url  # 1KB
+/Users/lcastel/Library/Caches/com.apple.parsecd/crowdsourcing_whitelist_url  # 58KB
+/Users/lcastel/Library/Caches/com.apple.parsecd/installed_app_whitelist_url  # 169KB
+/Users/lcastel/Library/Caches/com.apple.parsecd/silhouette_whitelisted_topics  # 55KB
+/Users/lcastel/Library/Caches/com.apple.parsecd/spotlight_phrase_dictionary.map  # 3.4MB
+/Users/lcastel/Library/Caches/com.apple.python/Library  # 483KB
+/Users/lcastel/Library/Group Containers/group.com.apple.coreservices.useractivityd/shared-pasteboard/type-clone  # 0B
+
+=== Browsers ===
+/Users/lcastel/Library/Caches/Firefox/Profiles  # 303KB
+
+=== Developer tools ===
+/Users/lcastel/.npm/_logs/2026-09-14T13_20_40_427Z-debug-0.log  # 1KB
+/Users/lcastel/.npm/_logs/2026-09-14T14_05_45_206Z-debug-0.log  # 1KB
+/Users/lcastel/.cache/uv/builds-v0  # 0B
+/Users/lcastel/.cache/uv/sdists-v9  # 98KB
+/Users/lcastel/.cache/uv/wheels-v6  # 172KB
+/Users/lcastel/.cache/uv/archive-v0  # 18.1MB
+/Users/lcastel/.cache/uv/simple-v21  # 15.0MB
+/Users/lcastel/.cache/uv/CACHEDIR.TAG  # 1KB
+/Users/lcastel/.cache/uv/interpreter-v4  # 29KB
+/Users/lcastel/Library/Logs/JetBrains/Daemon  # 16KB
+/Users/lcastel/Library/Logs/JetBrains/Rider2026.2  # 4.3MB
+/Users/lcastel/Library/Application Support/Code/logs/20260914T151548  # 692KB
+/Users/lcastel/Library/Application Support/Code/logs/20260914T155247  # 94KB
+/Users/lcastel/Library/Application Support/Code/Cache/Cache_Data  # 11.6MB
+/Users/lcastel/Library/Application Support/Code/Cache/No_Vary_Search  # 8KB
+/Users/lcastel/Library/Application Support/Code/CachedData/645f29cc3176500b4b5762ba887cf2a7f0ffdf2c  # 26.4MB
+/Users/lcastel/Library/Application Support/Code/WebStorage/2/CacheStorage/index.txt  # 1KB
+/Users/lcastel/Library/Application Support/Code/WebStorage/3/CacheStorage/index.txt  # 1KB
+/Users/lcastel/Library/Application Support/Code/WebStorage/4/CacheStorage/index.txt  # 1KB
+/Users/lcastel/Library/Application Support/Code/WebStorage/5/CacheStorage/index.txt  # 1KB
+/Users/lcastel/Library/Application Support/Code/WebStorage/6/CacheStorage/index.txt  # 1KB
+/Users/lcastel/Library/Application Support/Code/WebStorage/7/CacheStorage/index.txt  # 1KB
+/Users/lcastel/Library/Application Support/Code/WebStorage/8/CacheStorage/index.txt  # 1KB
+/Users/lcastel/Library/Application Support/Code/WebStorage/2/CacheStorage/6a607526-26ac-4dc8-a489-9d9452a71d59  # 258KB
+/Users/lcastel/Library/Application Support/Code/WebStorage/3/CacheStorage/2074e7f2-30df-425f-8d2f-18e9b34464cc  # 9.8MB
+/Users/lcastel/Library/Application Support/Code/WebStorage/4/CacheStorage/1cc58100-0a0f-4c7d-a108-63f753c92a9e  # 143KB
+/Users/lcastel/Library/Application Support/Code/WebStorage/5/CacheStorage/86757696-2c33-4cc3-ba3c-4e7e0677a302  # 360KB
+/Users/lcastel/Library/Application Support/Code/WebStorage/6/CacheStorage/3c0b1165-8e35-4fd5-be91-91bd5c76ee91  # 143KB
+/Users/lcastel/Library/Application Support/Code/WebStorage/7/CacheStorage/e96c5ef1-c21e-45da-bbee-bb4a902a69ca  # 143KB
+/Users/lcastel/Library/Application Support/Code/WebStorage/8/CacheStorage/390871d3-bed3-4d5b-bb48-15e0e03624c9  # 143KB
+/Users/lcastel/Library/Logs/Zed/Zed.log  # 4KB
+/Users/lcastel/Library/Logs/Zed/telemetry.log  # 5KB
+
+=== Apps & utilities ===
+/Users/lcastel/Library/Application Support/Slack/Cache/Cache_Data  # 40.7MB
+/Users/lcastel/Library/Application Support/Slack/Cache/No_Vary_Search  # 8KB
+/Users/lcastel/Library/Caches/com.apple.TV/HSTS.plist  # 1KB
+/Users/lcastel/Library/Caches/com.apple.TV/fsCachedData  # 6.6MB
+/Users/lcastel/Library/Caches/com.apple.TV/AAProfilePicture_8BB7F375-8040-430B-A4F1-130B5A00F4FD.png  # 414KB
+/Users/lcastel/.zcompdump  # 50KB
+/Users/lcastel/Library/Caches/com.mitchellh.ghostty/sentry  # 4KB
+/Users/lcastel/Library/Caches/com.mitchellh.ghostty/fsCachedData  # 20KB
+
+=== Application Support ===
+/Users/lcastel/Library/Application Support/Code/Code Cache/js  # 8KB
+/Users/lcastel/Library/Application Support/Code/Code Cache/wasm  # 8KB
+/Users/lcastel/Library/Application Support/Code/Code Cache/electron-preload  # 8KB
+/Users/lcastel/Library/Application Support/Code/GPUCache/data_1  # 270KB
+/Users/lcastel/Library/Application Support/Code/GPUCache/data_0  # 8KB
+/Users/lcastel/Library/Application Support/Code/GPUCache/index  # 263KB
+/Users/lcastel/Library/Application Support/Code/GPUCache/data_2  # 8KB
+/Users/lcastel/Library/Application Support/Code/GPUCache/data_3  # 8KB
+/Users/lcastel/Library/Application Support/Code/DawnGraphiteCache/data_1  # 270KB
+/Users/lcastel/Library/Application Support/Code/DawnGraphiteCache/data_0  # 8KB
+/Users/lcastel/Library/Application Support/Code/DawnGraphiteCache/index  # 263KB
+/Users/lcastel/Library/Application Support/Code/DawnGraphiteCache/data_2  # 8KB
+/Users/lcastel/Library/Application Support/Code/DawnGraphiteCache/data_3  # 8KB
+/Users/lcastel/Library/Application Support/Code/DawnWebGPUCache/data_1  # 270KB
+/Users/lcastel/Library/Application Support/Code/DawnWebGPUCache/data_0  # 8KB
+/Users/lcastel/Library/Application Support/Code/DawnWebGPUCache/index  # 263KB
+/Users/lcastel/Library/Application Support/Code/DawnWebGPUCache/data_2  # 8KB
+/Users/lcastel/Library/Application Support/Code/DawnWebGPUCache/data_3  # 8KB
+/Users/lcastel/Library/Application Support/Slack/Code Cache/js  # 205KB
+/Users/lcastel/Library/Application Support/Slack/Code Cache/wasm  # 8KB
+/Users/lcastel/Library/Application Support/Slack/Code Cache/electron-preload  # 147KB
+/Users/lcastel/Library/Application Support/Slack/GPUCache/data_1  # 270KB
+/Users/lcastel/Library/Application Support/Slack/GPUCache/data_0  # 8KB
+/Users/lcastel/Library/Application Support/Slack/GPUCache/index  # 263KB
+/Users/lcastel/Library/Application Support/Slack/GPUCache/data_2  # 8KB
+/Users/lcastel/Library/Application Support/Slack/GPUCache/data_3  # 8KB
+/Users/lcastel/Library/Application Support/Slack/DawnGraphiteCache/data_1  # 270KB
+/Users/lcastel/Library/Application Support/Slack/DawnGraphiteCache/data_0  # 8KB
+/Users/lcastel/Library/Application Support/Slack/DawnGraphiteCache/index  # 263KB
+/Users/lcastel/Library/Application Support/Slack/DawnGraphiteCache/data_2  # 8KB
+/Users/lcastel/Library/Application Support/Slack/DawnGraphiteCache/data_3  # 8KB
+/Users/lcastel/Library/Application Support/Slack/DawnWebGPUCache/data_1  # 270KB
+/Users/lcastel/Library/Application Support/Slack/DawnWebGPUCache/data_0  # 8KB
+/Users/lcastel/Library/Application Support/Slack/DawnWebGPUCache/index  # 263KB
+/Users/lcastel/Library/Application Support/Slack/DawnWebGPUCache/data_2  # 8KB
+/Users/lcastel/Library/Application Support/Slack/DawnWebGPUCache/data_3  # 8KB
+
+# ============================================
+# Summary
+# ============================================
+# Potential cleanup: 354.7MB
+# Items: 152
+# Categories: 6

@@ -1,2 +1,23 @@
 [manager]
 linemode = "size"
+
+[search]
+fd_arguments = ["--color=never", "--hidden", "--no-ignore", "--follow"]
+
+[opener]
+edit   = [{ run = 'nvim "$@"', block = true }]
+reveal = [{ run = 'open -R "$@"' }]
+open   = [{ run = 'open "$@"' }]
+
+[open]
+rules = [
+  # Text and code files → nvim
+  { mime = "text/*",                    use = "edit" },
+  { mime = "application/json",          use = "edit" },
+  { mime = "application/xml",           use = "edit" },
+  { mime = "application/javascript",    use = "edit" },
+  { mime = "application/x-sh",         use = "edit" },
+  { mime = "application/x-shellscript", use = "edit" },
+  # Everything else → macOS default app
+  { mime = "*", use = "open" },
+]
