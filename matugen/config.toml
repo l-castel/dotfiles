@@ -1,0 +1,28 @@
+[config]
+
+[templates.sketchybar]
+input_path = '~/.config/matugen/templates/sketchybar-colors.sh'
+output_path = '~/.config/sketchybar/colors.sh'
+
+# macofi is now written by hooks/macofi-theme.sh (needs colour maths) — old template kept unused:
+# [templates.macofi]
+# input_path = '~/.config/matugen/templates/macofi-colors.toml'
+# output_path = '~/.config/macofi/colors.toml'
+
+[templates.nvim]
+input_path = '~/.config/matugen/templates/nvim-palette.lua'
+output_path = '~/.cache/matugen/nvim-palette.lua'
+
+[templates.palette]
+input_path = '~/.config/matugen/templates/palette.sh'
+output_path = '~/.cache/matugen/palette.sh'
+post_hook = '~/.config/matugen/hooks/apply-themes.sh'
+
+[templates.macutil]
+input_path = '~/.config/macutil/matugen-template.toml'
+output_path = '~/.config/macutil/theme.toml'
+
+# Added by macofi (macofi --setup-matugen)
+[templates.macofi]
+input_path = '~/.config/macofi/matugen-template.toml'
+output_path = '~/.config/macofi/colors.toml'

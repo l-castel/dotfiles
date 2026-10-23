@@ -1,0 +1,76 @@
+#!/opt/homebrew/bin/bash
+# ╭──────────────────────────────────────────────────────────────╮
+# │  SketchyBar · floating islands, Material You from wallpaper  │
+# │  colours: scripts/wallpaper.sh  ·  layout: settings.sh       │
+# ╰──────────────────────────────────────────────────────────────╯
+CONFIG_DIR="$HOME/.config/sketchybar"
+ITEM_DIR="$CONFIG_DIR/items"
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+
+source "$CONFIG_DIR/colors.sh"
+source "$CONFIG_DIR/settings.sh"
+source "$CONFIG_DIR/icons.sh"
+
+# Custom events (triggered by AeroSpace and the media daemon)
+sketchybar --add event aerospace_workspace_change \
+           --add event aerospace_mode \
+           --add event media_update
+
+sketchybar --bar \
+  position=top \
+  height="$BAR_HEIGHT" \
+  y_offset="$BAR_Y_OFFSET" \
+  margin=10 \
+  padding_left=0 \
+  padding_right=0 \
+  color="$TRANSPARENT" \
+  notch_width=200 \
+  display=all \
+  topmost=off \
+  sticky=on \
+  shadow=off \
+  font_smoothing=on
+
+sketchybar --default \
+  updates=when_shown \
+  icon.font="$ICON_FONT" \
+  icon.color="$ON_SURFACE" \
+  icon.padding_left=4 \
+  icon.padding_right=4 \
+  label.font="$LABEL_FONT" \
+  label.color="$ON_SURFACE" \
+  label.padding_left=4 \
+  label.padding_right=4 \
+  background.height="$ITEM_HEIGHT" \
+  background.corner_radius="$RADIUS" \
+  padding_left=0 \
+  padding_right=0 \
+  popup.background.color="$POPUP_BG" \
+  popup.background.border_color="$ISLAND_BORDER" \
+  popup.background.border_width=1 \
+  popup.background.corner_radius=16 \
+  popup.background.shadow.drawing=on \
+  popup.background.shadow.color="$SHADOW_COLOR" \
+  popup.blur_radius=40 \
+  popup.y_offset=8
+
+# ── Left: logo · mode · workspaces · front app · media ────────
+source "$ITEM_DIR/logo.sh"
+source "$ITEM_DIR/mode.sh"
+source "$ITEM_DIR/spaces.sh"
+source "$ITEM_DIR/front_app.sh"
+source "$ITEM_DIR/media.sh"
+
+# ── Right (added right → left): clock · status · stats · cc ───
+source "$ITEM_DIR/clock.sh"
+source "$ITEM_DIR/status.sh"
+source "$ITEM_DIR/stats.sh"
+source "$ITEM_DIR/control_center.sh"
+source "$ITEM_DIR/pomodoro.sh"
+
+# sketchybar --hotload on   # (off: wallpaper.sh reloads explicitly)
+sketchybar --update
+
+# Media daemon (streams Now Playing changes → media_update event)
+"$PLUGIN_DIR/media_stream.sh" >/dev/null 2>&1 &
+disown

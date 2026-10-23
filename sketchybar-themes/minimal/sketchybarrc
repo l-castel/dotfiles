@@ -1,0 +1,75 @@
+#!/opt/homebrew/bin/bash
+# ╭──────────────────────────────────────────────────────────────╮
+# │  SketchyBar · "minimal" — flat text bar, [ BRACKETS ] = state │
+# │  | lolaOS | [ 2 ] 3 | GHOSTTY | REWIND [ PAUSE ] PLAY SOURCE  │
+# │      ( notch )   [ NOW: TITLE · ARTIST ] [ POMO ] [ BAT ] …  │
+# ╰──────────────────────────────────────────────────────────────╯
+CONFIG_DIR="$HOME/.config/sketchybar"
+ITEM_DIR="$CONFIG_DIR/items"
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+
+source "$CONFIG_DIR/colors.sh"
+source "$CONFIG_DIR/settings.sh"
+
+sketchybar --add event aerospace_workspace_change \
+           --add event aerospace_mode \
+           --add event media_update
+
+sketchybar --bar \
+  position=top \
+  height="$BAR_HEIGHT" \
+  y_offset=0 \
+  margin=0 \
+  corner_radius=0 \
+  border_width=0 \
+  padding_left=4 \
+  padding_right=4 \
+  color="$BAR_BG" \
+  notch_width=200 \
+  display=all \
+  topmost=off \
+  sticky=on \
+  shadow=off \
+  font_smoothing=off
+
+sketchybar --default \
+  updates=when_shown \
+  icon.drawing=off \
+  label.font="$LABEL_FONT" \
+  label.color="$TEXT" \
+  label.padding_left="$PAD" \
+  label.padding_right="$PAD" \
+  padding_left=0 \
+  padding_right=0 \
+  background.height=22 \
+  background.corner_radius=0 \
+  popup.background.color="$POPUP_BG" \
+  popup.background.border_color="$LINE" \
+  popup.background.border_width=1 \
+  popup.background.corner_radius=0 \
+  popup.blur_radius=0 \
+  popup.y_offset=1 \
+  popup.height=26
+
+# ── Left: brand/menu · mode · workspaces · app · media ─────────────
+sep sep.l0 left
+source "$ITEM_DIR/control_center.sh"     # the brand: system menu + control centre
+sep sep.l1 left
+source "$ITEM_DIR/mode.sh"
+source "$ITEM_DIR/spaces.sh"
+sep sep.l2 left
+source "$ITEM_DIR/front_app.sh"
+sep sep.l3 left
+source "$ITEM_DIR/media.sh"
+
+# ── Right (added right → left) ─────────────────────────────────────
+sep sep.r0 right
+source "$ITEM_DIR/clock.sh"
+source "$ITEM_DIR/status.sh"             # wifi · battery
+source "$ITEM_DIR/pomodoro.sh"
+source "$ITEM_DIR/now_playing.sh"
+sep sep.r1 right
+
+sketchybar --update
+"$PLUGIN_DIR/media_stream.sh" >/dev/null 2>&1 &
+disown

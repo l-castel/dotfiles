@@ -1,0 +1,18 @@
+#!/opt/homebrew/bin/bash
+# JankyBorders — colours come from the SketchyBar palette (matugen),
+# so borders follow the wallpaper automatically.
+# Re-running this file while borders is running updates it live
+# (scripts/wallpaper.sh does that after every recolour).
+source "$HOME/.config/sketchybar/colors.sh"
+
+alpha() { echo "0x$1${2:4}"; }   # alpha <AA> <0xAARRGGBB>  → swap alpha
+
+options=(
+  style=round
+  width=5.0
+  hidpi=on
+  active_color="gradient(top_left=$PRIMARY,bottom_right=$TERTIARY)"
+  inactive_color="$(alpha 59 "$OUTLINE_VARIANT")"
+)
+
+/opt/homebrew/bin/borders "${options[@]}"
