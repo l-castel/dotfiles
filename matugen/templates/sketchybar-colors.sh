@@ -39,3 +39,6 @@ export ISLAND_BORDER=0x80{{colors.outline_variant.default.hex_stripped}}
 export POPUP_BG=0xf5{{colors.surface_container_high.default.hex_stripped}}
 export HOVER_BG=0xff{{colors.surface_container_highest.default.hex_stripped}}
 export SHADOW_COLOR=0x66000000
+
+# A theme with a fixed palette (sketchybar-themes/tui) replaces the colours above
+if [ -f "${BASH_SOURCE[0]%/*}/palette.sh" ]; then source "${BASH_SOURCE[0]%/*}/palette.sh"; fi

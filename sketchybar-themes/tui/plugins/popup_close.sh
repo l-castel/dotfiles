@@ -1,0 +1,1 @@
+../../islands/plugins/popup_close.sh

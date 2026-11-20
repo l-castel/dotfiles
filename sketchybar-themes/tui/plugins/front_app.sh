@@ -1,0 +1,1 @@
+../../islands/plugins/front_app.sh

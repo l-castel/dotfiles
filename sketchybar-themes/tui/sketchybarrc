@@ -1,0 +1,98 @@
+#!/opt/homebrew/bin/bash
+# ╭─ tui ─────────────────────────────────────────────────────────╮
+# │  The Islands bar dressed like Copland, Kino, Exhale and Rem:  │
+# │  outlined panes on the wallpaper, one accent (palette.sh)     │
+# ╰───────────────────────────────────────────────────────────────╯
+CONFIG_DIR="$HOME/.config/sketchybar"
+ITEM_DIR="$CONFIG_DIR/items"
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+
+# Resolve the accent before colors.sh reads it ("auto" = Exhale's accent)
+ACCENT_FILE="$HOME/.cache/sketchybar/tui.accent"
+pick="$(cat "$ACCENT_FILE" 2>/dev/null)"
+[ -z "$pick" ] || [ "$pick" = auto ] && pick="$(defaults read com.lcastel.exhale accent 2>/dev/null)"
+echo "${pick:-amber}" > "$ACCENT_FILE.now"
+
+source "$CONFIG_DIR/colors.sh"
+source "$CONFIG_DIR/settings.sh"
+source "$CONFIG_DIR/icons.sh"
+
+# Custom events (triggered by AeroSpace and the media daemon)
+sketchybar --add event aerospace_workspace_change \
+           --add event aerospace_mode \
+           --add event media_update
+
+sketchybar --bar \
+  position=top \
+  height="$BAR_HEIGHT" \
+  y_offset="$BAR_Y_OFFSET" \
+  margin=10 \
+  padding_left=0 \
+  padding_right=0 \
+  color="$TRANSPARENT" \
+  notch_width=200 \
+  display=all \
+  topmost=off \
+  sticky=on \
+  shadow=off \
+  font_smoothing=on
+
+sketchybar --default \
+  updates=when_shown \
+  icon.font="$ICON_FONT" \
+  icon.color="$ON_SURFACE" \
+  icon.padding_left=4 \
+  icon.padding_right=4 \
+  label.font="$LABEL_FONT" \
+  label.color="$ON_SURFACE" \
+  label.padding_left=4 \
+  label.padding_right=4 \
+  background.height="$ITEM_HEIGHT" \
+  background.corner_radius="$RADIUS" \
+  padding_left=0 \
+  padding_right=0 \
+  popup.background.color="$POPUP_BG" \
+  popup.background.border_color="$ISLAND_BORDER" \
+  popup.background.border_width="$BORDER_WIDTH" \
+  popup.background.corner_radius="$RADIUS" \
+  popup.background.shadow.drawing=off \
+  popup.blur_radius="$BLUR" \
+  popup.y_offset=6
+
+# ── Left: logo · mode · workspaces · front app · media ────────
+source "$ITEM_DIR/logo.sh"
+source "$ITEM_DIR/mode.sh"
+source "$ITEM_DIR/spaces.sh"
+source "$ITEM_DIR/front_app.sh"
+source "$ITEM_DIR/media.sh"
+
+# ── Right (added right → left): clock · status · stats · cc ───
+source "$ITEM_DIR/clock.sh"
+source "$ITEM_DIR/status.sh"
+source "$ITEM_DIR/stats.sh"
+source "$ITEM_DIR/control_center.sh"
+source "$ITEM_DIR/pomodoro.sh"
+
+# The shared widgets, restyled: chips for workspaces, TUI controls in the popups
+for i in 1 2 3 4 5 6 7; do sketchybar --set cal.line.$i label.font="$FONT:Regular:13.0"; done
+for i in 1 2 3 4 5 6 7 8 9 10; do
+  sketchybar --set space.$i background.height=20 background.corner_radius=4 icon.font="$FONT:Bold:12.0"
+done
+sketchybar --set mode background.corner_radius="$RADIUS" \
+           --set media.prev background.corner_radius=6 background.height=36 \
+           --set media.next background.corner_radius=6 background.height=36 \
+           --set media.play background.corner_radius=6 background.height=36 background.border_width=1 \
+           --set media.play background.border_color="$(tint 66 "$ACCENT")" \
+           --set media.cover background.image.corner_radius=6 \
+           --set cal.header icon.color="$ACCENT" label.font="$FONT:SemiBold:13.0" label.color="$ACCENT" \
+           --set volume.slider slider.background.color="$BORDER" \
+                               slider.background.height=4 \
+                               slider.background.corner_radius=1 \
+                               slider.knob="▌" \
+                               slider.knob.font="$FONT:Regular:16.0" \
+                               slider.knob.color="$ACCENT"
+sketchybar --update
+
+# Media daemon (streams Now Playing changes → media_update event)
+"$PLUGIN_DIR/media_stream.sh" >/dev/null 2>&1 &
+disown

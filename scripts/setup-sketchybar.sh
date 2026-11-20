@@ -113,7 +113,7 @@ font_present() { ls "$HOME/Library/Fonts" /Library/Fonts 2>/dev/null | grep -qi 
 # "<file name pattern>:<cask>" for every font a theme's settings.sh uses
 case "$THEME" in
   minimal) FONTS="DepartureMono:font-departure-mono" ;;
-  islands) FONTS="JetBrainsMonoNerdFont:font-jetbrains-mono-nerd-font sketchybar-app-font:font-sketchybar-app-font" ;;
+  islands|tui) FONTS="JetBrainsMonoNerdFont:font-jetbrains-mono-nerd-font sketchybar-app-font:font-sketchybar-app-font" ;;
   *)       FONTS=""; note "No font list for theme '$THEME' — install its fonts by hand (see its settings.sh)." ;;
 esac
 for f in $FONTS; do

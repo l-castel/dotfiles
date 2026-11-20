@@ -1,0 +1,1 @@
+../../islands/items/stats.sh
